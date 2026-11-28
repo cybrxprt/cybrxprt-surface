@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cybrxprt Surface Check</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div class="brand">cybr<span>xprt</span></div>
+        <div class="badge" id="grade-badge">...</div>
+      </header>
+
+      <section class="target">
+        <p class="label">Active Domain</p>
+        <p class="host" id="domain-label">Inspecting tab...</p>
+        <p class="sub" id="score-label">Running passive DNS, header &amp; InternetDB checks</p>
+      </section>
+
+      <ul class="checks" id="checks-list" aria-live="polite"></ul>
+
+      <footer class="foot">
+        <a id="deep-link" href="https://www.cybrxprt.com/tools/exposure-check" target="_blank" rel="noopener noreferrer">
+          Open full Shodan &amp; CVE report on cybrxprt.com
+        </a>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

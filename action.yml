@@ -1,0 +1,45 @@
+name: "cybrxprt Attack Surface Drift Monitor"
+description: "Run passive DNS, DMARC, SPF, CAA, TLS, security header, and InternetDB checks against a domain."
+author: "cybrxprt"
+branding:
+  icon: "globe"
+  color: "red"
+
+inputs:
+  domain:
+    description: "Public domain to inspect passively"
+    required: true
+  fail-grade:
+    description: "Exit 1 if grade is at or worse than threshold (A|B|C|D|F|none)"
+    required: false
+    default: "D"
+  sarif-file:
+    description: "Optional SARIF 2.1.0 output path"
+    required: false
+    default: "surface.sarif"
+
+outputs:
+  grade:
+    description: "Letter grade (A-F)"
+    value: ${{ steps.scan.outputs.grade }}
+  score:
+    description: "Score 0-100"
+    value: ${{ steps.scan.outputs.score }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run passive surface check
+      id: scan
+      shell: bash
+      run: |
+        set +e
+        node "${{ github.action_path }}/bin/cybrxprt-surface.mjs" "${{ inputs.domain }}" --format sarif --out "${{ inputs.sarif-file }}" --fail-grade "${{ inputs.fail-grade }}"
+        EXIT_CODE=$?
+        JSON=$(node "${{ github.action_path }}/bin/cybrxprt-surface.mjs" "${{ inputs.domain }}" --format json --fail-grade none)
+        GRADE=$(node -e "const d=JSON.parse(process.argv[1]);console.log(d.grade);" "$JSON")
+        SCORE=$(node -e "const d=JSON.parse(process.argv[1]);console.log(d.score);" "$JSON")
+        echo "grade=${GRADE}" >> "$GITHUB_OUTPUT"
+        echo "score=${SCORE}" >> "$GITHUB_OUTPUT"
+        node "${{ github.action_path }}/bin/cybrxprt-surface.mjs" "${{ inputs.domain }}" --format table --fail-grade none
+        exit $EXIT_CODE

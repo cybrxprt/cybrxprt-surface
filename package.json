@@ -1,0 +1,36 @@
+{
+  "name": "@cybrxprt/surface",
+  "version": "1.0.0",
+  "description": "Zero-dependency passive attack surface CLI, GitHub Action, and Chrome MV3 extension checking DMARC, SPF, MTA-STS, BIMI, CAA, TLS, security headers, security.txt, and Shodan InternetDB.",
+  "type": "module",
+  "bin": {
+    "cybrxprt-surface": "./bin/cybrxprt-surface.mjs"
+  },
+  "exports": {
+    ".": "./src/scanner.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "attack-surface",
+    "chrome-extension",
+    "cybersecurity",
+    "dmarc",
+    "spf",
+    "shodan",
+    "security-headers",
+    "sarif",
+    "cybrxprt"
+  ],
+  "author": "cybrxprt <hello@cybrxprt.com>",
+  "license": "MIT",
+  "homepage": "https://www.cybrxprt.com/tools/exposure-check",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cybrxprt/cybrxprt-surface.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
