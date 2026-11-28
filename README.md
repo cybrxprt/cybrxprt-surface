@@ -9,8 +9,8 @@ Web version: [External Exposure & Port Checker](https://www.cybrxprt.com/tools/e
 ## CLI Quickstart
 
 ```bash
-npx @cybrxprt/surface example.com
-npx @cybrxprt/surface example.com --format sarif --out surface.sarif --fail-grade D
+npx -y github:cybrxprt/cybrxprt-surface example.com
+npx -y github:cybrxprt/cybrxprt-surface example.com --format sarif --out surface.sarif --fail-grade D
 ```
 
 Or run locally:
@@ -46,7 +46,7 @@ jobs:
   surface-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: cybrxprt/cybrxprt-surface@main
+      - uses: cybrxprt/cybrxprt-surface@v1.0.0
         with:
           domain: "example.com"
           fail-grade: "D"
